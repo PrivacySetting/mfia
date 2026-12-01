@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apply · The Italian Mafia [MFIA]</title>
-<meta name="description" content="Apply to The Italian Mafia [MFIA]. This form works any time.">
+<meta name="description" content="Apply to The Italian Mafia [MFIA] for the next wipe. This form works any time.">
 <link rel="icon" href="img/logo.png">
 <meta property="og:title" content="Apply · The Italian Mafia [MFIA]">
 <meta property="og:description" content="Spots are limited. Leadership reads every application.">
@@ -67,7 +67,7 @@ input[type=file]{padding:9px}
 
   <div class="kicker">Next wipe · applications open</div>
   <h1>Apply</h1>
-  <p class="lead">Spots are limited. Leadership reads every one. <strong>You must be in our Discord</strong> or we cannot answer you.
+  <p class="lead"><strong>This form is for the next wipe only.</strong> This wipe is closed. Spots are limited. Leadership reads every one. <strong>You must be in our Discord</strong> or we cannot answer you.
     Not in yet? <a id="inv" href="./#join" target="_blank" rel="noopener">Join first.</a></p>
 
   <form id="f" novalidate>
@@ -85,13 +85,30 @@ input[type=file]{padding:9px}
         <label>Age<input name="age" maxlength="3" inputmode="numeric" required autocomplete="off"></label>
         <label>Steam hours<input name="hours" maxlength="10" inputmode="numeric" placeholder="Like 1200" required autocomplete="off"></label>
       </div>
-      <label>When do you play
-        <small>Days, hours, timezone.</small>
-        <input name="schedule" maxlength="200" placeholder="Weekdays 18:00 to 23:00, weekends all day. EST" required>
+      <div class="row">
+        <label>Years in game<small>Your prison sentence. Numbers only.</small><input name="years" maxlength="6" inputmode="numeric" placeholder="Like 35" required autocomplete="off"></label>
+        <label>Returning player<small>Were you in the Mafia before?</small>
+          <select name="returning" required><option value="">Pick one</option><option>Yes</option><option>No</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Wipe farm of choice
+          <select name="farm" required><option value="">Pick one</option><option>Cargo</option><option>Weed farm</option><option>Meth</option></select>
+        </label>
+        <label>Duo or trio<small>Optional. Their Rob Run or Discord names.</small><input name="squad" maxlength="120" autocomplete="off"></label>
+      </div>
+      <label>Hours a day, which days, timezone
+        <small>We want 8+ hours a day. 5 is the floor.</small>
+        <input name="schedule" maxlength="200" placeholder="8 hours a day, every day. EST" required>
       </label>
-      <label>Do you have a mic
-        <select name="mic" required><option value="">Pick one</option><option>Yes</option><option>No</option></select>
-      </label>
+      <div class="row">
+        <label>Do you have a mic
+          <select name="mic" required><option value="">Pick one</option><option>Yes</option><option>No</option></select>
+        </label>
+        <label>Are you a cheater
+          <select name="cheat" required><option value="">Pick one</option><option>No</option><option>Yes</option></select>
+        </label>
+      </div>
     </fieldset>
 
     <fieldset>
@@ -99,7 +116,7 @@ input[type=file]{padding:9px}
       <label>Previous experience<small>Clans, games.</small><textarea name="exp" maxlength="600" required></textarea></label>
       <label>Why should you be in the next wipe<textarea name="why" maxlength="800" required></textarea></label>
       <label>Links<small>Optional. Clips, profiles. Up to 8, one per line.</small><textarea name="clips" maxlength="400" style="min-height:70px"></textarea></label>
-      <label>Images or files<small>Optional. Up to 6, each under 9 MB.</small><input type="file" name="files" multiple></label>
+      <label>Proof of your years in game, and other files<small>A screenshot of your sentence if you have it. Up to 6 files, each under 9 MB.</small><input type="file" name="files" multiple></label>
     </fieldset>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -118,7 +135,7 @@ input[type=file]{padding:9px}
 <script>
 const K = "==Qa61yTwF0dMN1QSZWYlFDZFZmNhx2XsN0SSFXeU1SS3YVWshnbqp3dfBXSLNVemhFajRzb1p2N6BjRfJUcmxWa15WW39iN4YDOxYDM2MzN2cDOyAzM3UTMvM3av9GaiV2dvkGch9SbvNmLkJ3bjNXak9yL6MHc0RHa";                       // filled in by the build step
 const HOOK = atob(K.split("").reverse().join(""));
-const INVITE = "https://discord.gg/zQfg28ucWt";
+const INVITE = "https://discord.gg/DFfhGNBaQ7";
 document.getElementById("inv").href = INVITE;
 
 const f = document.getElementById("f"), msg = document.getElementById("msg"), go = document.getElementById("go");
@@ -134,7 +151,12 @@ function check(v){
   if (!/^\d{1,2}$/.test(v.age)) return "Age must be a number.";
   if (+v.age < MIN_AGE) return "You must be " + MIN_AGE + " or older.";
   if (!/^\d{1,6}$/.test(v.hours)) return "Steam hours must be a number, like 1200.";
-  if (!v.schedule) return "Say when you play.";
+  if (!/^\d{1,6}$/.test(v.years)) return "Years in game must be a number, like 35.";
+  if (!v.returning) return "Say if you are a returning player.";
+  if (!v.farm) return "Pick your wipe farm.";
+  if (!v.schedule) return "Say how many hours a day you play, which days, and your timezone.";
+  if (!v.cheat) return "Answer the cheater question.";
+  if (v.cheat === "Yes") return "Cheaters are not accepted.";
   if (!v.mic) return "Say if you have a mic.";
   if (!v.exp) return "Previous experience is missing.";
   if (!v.why) return "Say why you should be in the next wipe.";
@@ -146,7 +168,7 @@ function check(v){
 f.addEventListener("submit", async ev => {
   ev.preventDefault();
   const fd0 = new FormData(f), v = {};
-  for (const k of ["discord","name","uid","age","hours","schedule","mic","exp","why","clips","website"]) v[k] = String(fd0.get(k) || "").trim();
+  for (const k of ["discord","name","uid","age","hours","years","returning","farm","squad","schedule","mic","cheat","exp","why","clips","website"]) v[k] = String(fd0.get(k) || "").trim();
   v.discord = v.discord.replace(/^@/, "").toLowerCase();
   v.uid = v.uid.replace(/\s+/g, "");
   v.hours = v.hours.replace(/[,\s]|h(ours?|rs?)?$/gi, "");
@@ -166,7 +188,7 @@ f.addEventListener("submit", async ev => {
     allowed_mentions: { parse: [] },
     embeds: [{
       title: "🌐 Web application · " + v.name.slice(0, 60),
-      description: "Sent from the website form.",
+      description: "Sent from the website form. Next wipe.",
       color: 0xd6b25c,
       fields: [
         { name: "Discord", value: v.discord, inline: true },
@@ -175,6 +197,10 @@ f.addEventListener("submit", async ev => {
         { name: "Age", value: v.age, inline: true },
         { name: "Steam hours", value: v.hours, inline: true },
         { name: "Mic", value: v.mic, inline: true },
+        { name: "Years in game", value: v.years, inline: true },
+        { name: "Returning player", value: v.returning, inline: true },
+        { name: "Wipe farm", value: v.farm, inline: true },
+        { name: "Duo / trio", value: v.squad || "None" },
         { name: "Plays", value: v.schedule },
         { name: "Previous experience", value: v.exp },
         { name: "Why the next wipe", value: v.why },
