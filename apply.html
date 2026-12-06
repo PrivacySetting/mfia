@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apply · The Italian Mafia [MFIA]</title>
-<meta name="description" content="Apply to The Italian Mafia [MFIA] for the current wipe. This form works any time.">
+<meta name="description" content="Apply to The Italian Mafia [MFIA] for the next wipe. This form works any time.">
 <link rel="icon" href="img/logo.png">
 <meta property="og:title" content="Apply · The Italian Mafia [MFIA]">
 <meta property="og:description" content="Spots are limited. Leadership reads every application.">
@@ -66,9 +66,9 @@ input[type=file]{padding:9px}
     <a class="btn ghost" href="./">Back to the site</a>
   </header>
 
-  <div class="kicker">Current wipe · applications open</div>
+  <div class="kicker">Next wipe · applications open</div>
   <h1>Apply</h1>
-  <p class="lead"><strong>This form is for the current wipe.</strong> <span id="wipeage">The wipe started on December 2.</span> You join a wipe that is already under way. Spots are limited. Leadership reads every one. <strong>You must be in our Discord</strong> or we cannot answer you.
+  <p class="lead"><strong>This form is for the next wipe.</strong> The date is not set yet. It will be announced in the Discord. Everyone applies, current members too. Your spot in the wipe running now does not change. Spots are limited. Leadership reads every one. <strong>You must be in our Discord</strong> or we cannot answer you.
     Not in yet? <a id="inv" href="./#join" target="_blank" rel="noopener">Join first.</a></p>
 
   <form id="f" novalidate>
@@ -100,7 +100,7 @@ input[type=file]{padding:9px}
         </label>
         <label>Duo or trio<small>Optional. Their Rob Run or Discord names.</small><input name="squad" maxlength="120" autocomplete="off"></label>
       </div>
-      <label>Hours a day this wipe, which days, timezone
+      <label>Hours a day next wipe, which days, timezone
         <small>We want 8+ hours a day. 5 is the floor.</small>
         <input name="schedule" maxlength="200" placeholder="8 hours a day, every day. EST" required>
       </label>
@@ -117,7 +117,7 @@ input[type=file]{padding:9px}
     <fieldset class="newp">
       <legend>Your case</legend>
       <label>Previous experience<small>Clans, games.</small><textarea name="exp" maxlength="600"></textarea></label>
-      <label>Why should you be in this wipe<textarea name="why" maxlength="800"></textarea></label>
+      <label>Why should you be in the next wipe<textarea name="why" maxlength="800"></textarea></label>
       <label>Fight clip<small>One link. A fight of yours from the last 30 days.</small><input name="vclip" maxlength="300" placeholder="https://medal.tv/..." autocomplete="off"></label>
       <div class="row">
         <label>Your role
@@ -133,7 +133,7 @@ input[type=file]{padding:9px}
     <fieldset class="retp" hidden>
       <legend>Your wipe</legend>
       <label>What did you do for the family this wipe<textarea name="did" maxlength="600"></textarea></label>
-      <label>What should we change this wipe<small>Optional.</small><textarea name="change" maxlength="600" style="min-height:70px"></textarea></label>
+      <label>What should we change next wipe<small>Optional.</small><textarea name="change" maxlength="600" style="min-height:70px"></textarea></label>
       <label>Why should you keep your spot<textarea name="keep" maxlength="600"></textarea></label>
     </fieldset>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -184,7 +184,7 @@ function check(v){
   if (!/^\d{1,6}$/.test(v.years)) return "Years in game must be a number, like 35.";
   if (!v.mic) return "Say if you have a mic.";
   if (!v.exp) return "Previous experience is missing.";
-  if (!v.why) return "Say why you should be in this wipe.";
+  if (!v.why) return "Say why you should be in the next wipe.";
   if (!/^https?:\/\/\S+\.\S+$/i.test(v.vclip)) return "The fight clip must be one link that starts with http.";
   if (!v.vrole) return "Pick your role.";
   if (!/^\d{1,2}$/.test(v.vh48) || +v.vh48 > 48) return "Hours in the first 48 must be a number from 0 to 48.";
@@ -227,7 +227,7 @@ f.addEventListener("submit", async ev => {
     allowed_mentions: { parse: [] },
     embeds: [{
       title: "🌐 Web application · " + v.name.slice(0, 60),
-      description: "Sent from the website form. Current wipe.",
+      description: "Sent from the website form. Next wipe.",
       color: 0xd6b25c,
       fields: v.returning === "Yes" ? [
         { name: "Discord", value: v.discord, inline: true },
