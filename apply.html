@@ -95,6 +95,9 @@ input[type=file]{padding:9px}
         <label>Wipe farm of choice
           <select name="farm" required><option value="">Pick one</option><option>Cargo</option><option>Weed farm</option><option>Meth</option></select>
         </label>
+        <label>Have you done the bank heist
+          <select name="bank" required><option value="">Pick one</option><option>Yes</option><option>No</option></select>
+        </label>
         <label>Duo or trio<small>Optional. Their Rob Run or Discord names.</small><input name="squad" maxlength="120" autocomplete="off"></label>
       </div>
       <label>Hours a day this wipe, which days, timezone
@@ -157,6 +160,7 @@ function check(v){
   if (!v.name) return "Your Rob Run name is missing.";
   if (!/^\d{3,20}$/.test(v.uid)) return "The UID must be numbers only. Copy it from the game.";
   if (!v.farm) return "Pick your wipe farm.";
+  if (!v.bank) return "Say if you have done the bank heist.";
   if (!v.schedule) return "Say how many hours a day you play, which days, and your timezone.";
   if (!/[0-9]/.test(v.schedule)) return "Give your hours as a number, like: 8 hours a day, every day. EST";
   if (!v.cheat) return "Answer the cheater question.";
@@ -191,7 +195,7 @@ shape();
 f.addEventListener("submit", async ev => {
   ev.preventDefault();
   const fd0 = new FormData(f), v = {};
-  for (const k of ["discord","name","uid","age","hours","years","returning","farm","squad","schedule","mic","cheat","exp","why","clips","did","change","keep","website"]) v[k] = String(fd0.get(k) || "").trim();
+  for (const k of ["discord","name","uid","age","hours","years","returning","farm","bank","squad","schedule","mic","cheat","exp","why","clips","did","change","keep","website"]) v[k] = String(fd0.get(k) || "").trim();
   v.discord = v.discord.replace(/^@/, "").toLowerCase();
   v.uid = v.uid.replace(/\s+/g, "");
   v.hours = v.hours.replace(/[,\s]|h(ours?|rs?)?$/gi, "");
@@ -219,6 +223,7 @@ f.addEventListener("submit", async ev => {
         { name: "UID", value: v.uid, inline: true },
         { name: "Returning player", value: "Yes", inline: true },
         { name: "Wipe farm", value: v.farm, inline: true },
+        { name: "Bank heist done", value: v.bank, inline: true },
         { name: "Duo / trio", value: v.squad || "None" },
         { name: "Plays", value: v.schedule },
         { name: "What he did this wipe", value: v.did },
@@ -234,6 +239,7 @@ f.addEventListener("submit", async ev => {
         { name: "Years in game", value: v.years, inline: true },
         { name: "Returning player", value: v.returning, inline: true },
         { name: "Wipe farm", value: v.farm, inline: true },
+        { name: "Bank heist done", value: v.bank, inline: true },
         { name: "Duo / trio", value: v.squad || "None" },
         { name: "Plays", value: v.schedule },
         { name: "Previous experience", value: v.exp },
