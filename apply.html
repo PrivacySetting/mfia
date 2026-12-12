@@ -118,7 +118,7 @@ input[type=file]{padding:9px}
       <legend>Your case</legend>
       <label>Previous experience<small>Clans, games.</small><textarea name="exp" maxlength="600"></textarea></label>
       <label>Why should you be in the next wipe<textarea name="why" maxlength="800"></textarea></label>
-      <label>Fight clip<small>One link. A fight of yours from the last 30 days.</small><input name="vclip" maxlength="300" placeholder="https://medal.tv/..." autocomplete="off"></label>
+      <label>Fight clip<small>Optional. One link to a fight of yours, if you have one.</small><input name="vclip" maxlength="300" placeholder="https://medal.tv/..." autocomplete="off"></label>
       <div class="row">
         <label>Your role
           <select name="vrole"><option value="">Pick one</option><option>Fighter</option><option>Earner</option><option>Both</option></select>
@@ -185,7 +185,7 @@ function check(v){
   if (!v.mic) return "Say if you have a mic.";
   if (!v.exp) return "Previous experience is missing.";
   if (!v.why) return "Say why you should be in the next wipe.";
-  if (!/^https?:\/\/\S+\.\S+$/i.test(v.vclip)) return "The fight clip must be one link that starts with http.";
+  if (v.vclip && !/^https?:\/\/\S+\.\S+$/i.test(v.vclip)) return "The fight clip must be one link that starts with http. Or leave it empty.";
   if (!v.vrole) return "Pick your role.";
   if (!/^\d{1,2}$/.test(v.vh48) || +v.vh48 > 48) return "Hours in the first 48 must be a number from 0 to 48.";
   if (v.vplay.length < 20) return "Answer the base question in a sentence or two.";
@@ -259,7 +259,7 @@ f.addEventListener("submit", async ev => {
         { name: "Links", value: links },
         { name: "Role", value: v.vrole, inline: true },
         { name: "First 48 hours", value: v.vh48, inline: true },
-        { name: "Fight clip", value: v.vclip },
+        { name: "Fight clip", value: v.vclip || "None" },
         { name: "Base question", value: v.vplay }
       ],
       footer: { text: "mfia-web-application" },
