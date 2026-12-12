@@ -86,12 +86,8 @@ input[type=file]{padding:9px}
         <label>Rob Run name<input name="name" maxlength="40" required autocomplete="off"></label>
         <label>Rob Run UID<small>Numbers only. Copy it from the game.</small><input name="uid" maxlength="20" inputmode="numeric" required autocomplete="off"></label>
       </div>
-      <div class="row newp">
-        <label>Age<input name="age" maxlength="3" inputmode="numeric" autocomplete="off"></label>
-        <label>Steam hours<input name="hours" maxlength="10" inputmode="numeric" placeholder="Like 1200" autocomplete="off"></label>
-      </div>
-      <label class="newp">Years in game<small>Your prison sentence. Numbers only.</small><input name="years" maxlength="6" inputmode="numeric" placeholder="Like 35" autocomplete="off"></label>
-      <div class="row">
+      <label class="newp">Age<input name="age" maxlength="3" inputmode="numeric" autocomplete="off"></label>
+      <div class="row retp">
         <label>Wipe farm of choice
           <select name="farm" required><option value="">Pick one</option><option>Cargo</option><option>Weed farm</option><option>Meth</option></select>
         </label>
@@ -116,18 +112,7 @@ input[type=file]{padding:9px}
 
     <fieldset class="newp">
       <legend>Your case</legend>
-      <label>Previous experience<small>Clans, games.</small><textarea name="exp" maxlength="600"></textarea></label>
-      <label>Why should you be in the next wipe<textarea name="why" maxlength="800"></textarea></label>
-      <label>Fight clip<small>Optional. One link to a fight of yours, if you have one.</small><input name="vclip" maxlength="300" placeholder="https://medal.tv/..." autocomplete="off"></label>
-      <div class="row">
-        <label>Your role
-          <select name="vrole"><option value="">Pick one</option><option>Fighter</option><option>Earner</option><option>Both</option></select>
-        </label>
-        <label>Hours you can play in the first 48 hours of a wipe<input name="vh48" maxlength="2" inputmode="numeric" placeholder="Like 30" autocomplete="off"></label>
-      </div>
-      <label>Five push your base. You are three. What do you do<textarea name="vplay" maxlength="500" style="min-height:70px"></textarea></label>
-      <label>Links<small>Optional. Clips, profiles. Up to 8, one per line.</small><textarea name="clips" maxlength="400" style="min-height:70px"></textarea></label>
-      <label>Proof of your years in game, and other files<small>A screenshot of your sentence if you have it. Up to 6 files, each under 9 MB.</small><input type="file" name="files" multiple></label>
+      <label>Why you, and any clans you ran with<textarea name="why" maxlength="800"></textarea></label>
     </fieldset>
 
     <fieldset class="retp" hidden>
@@ -167,30 +152,21 @@ function check(v){
   if (!/^[a-z0-9._]{2,32}$/i.test(v.discord)) return "Discord username looks wrong. Use the username, no spaces.";
   if (!v.name) return "Your Rob Run name is missing.";
   if (!/^\d{3,20}$/.test(v.uid)) return "The UID must be numbers only. Copy it from the game.";
-  if (!v.farm) return "Pick your wipe farm.";
-  if (!v.bank) return "Say if you have done the bank heist.";
   if (!v.schedule) return "Say how many hours a day you play, which days, and your timezone.";
   if (!/[0-9]/.test(v.schedule)) return "Give your hours as a number, like: 8 hours a day, every day. EST";
   if (!v.cheat) return "Answer the cheater question.";
   if (v.cheat === "Yes") return "Cheaters are not accepted.";
   if (v.returning === "Yes") {
+    if (!v.farm) return "Pick your wipe farm.";
+    if (!v.bank) return "Say if you have done the bank heist.";
     if (!v.did) return "Say what you did for the family this wipe.";
     if (!v.keep) return "Say why you should keep your spot.";
     return "";
   }
   if (!/^\d{1,2}$/.test(v.age)) return "Age must be a number.";
   if (+v.age < MIN_AGE) return "You must be " + MIN_AGE + " or older.";
-  if (!/^\d{1,6}$/.test(v.hours)) return "Steam hours must be a number, like 1200.";
-  if (!/^\d{1,6}$/.test(v.years)) return "Years in game must be a number, like 35.";
   if (!v.mic) return "Say if you have a mic.";
-  if (!v.exp) return "Previous experience is missing.";
-  if (!v.why) return "Say why you should be in the next wipe.";
-  if (v.vclip && !/^https?:\/\/\S+\.\S+$/i.test(v.vclip)) return "The fight clip must be one link that starts with http. Or leave it empty.";
-  if (!v.vrole) return "Pick your role.";
-  if (!/^\d{1,2}$/.test(v.vh48) || +v.vh48 > 48) return "Hours in the first 48 must be a number from 0 to 48.";
-  if (v.vplay.length < 20) return "Answer the base question in a sentence or two.";
-  const links = v.clips ? v.clips.split(/[\s,]+/).filter(Boolean) : [];
-  if (links.length > 8 || links.some(l => !/^https?:\/\/\S+\.\S+$/i.test(l))) return "Links must start with http. 8 at most. Or leave it empty.";
+  if (!v.why) return "Say why you, in a sentence or two.";
   return "";
 }
 
@@ -214,14 +190,13 @@ f.addEventListener("submit", async ev => {
   if (v.website) return;                                    // bots fill hidden fields
   const bad = check(v);
   if (bad) return say(bad, true);
-  const files = [...f.files.files];
+  const files = f.files && f.files.files ? [...f.files.files] : [];
   if (files.length > MAX_FILES) return say("6 files at most.", true);
   if (files.some(x => x.size > MAX_BYTES)) return say("One of the files is over 9 MB. Send a link instead.", true);
   if (files.reduce((n, x) => n + x.size, 0) > MAX_TOTAL) return say("The files are too big together. Send links instead.", true);
   const last = +store.get("mfia_applied") || 0;
   if (Date.now() - last < WAIT_MS) return say("You already sent one. Wait for the answer.", true);
 
-  const links = v.clips ? v.clips.split(/[\s,]+/).filter(Boolean).join("\n") : "None";
   const payload = {
     username: "Website application",
     allowed_mentions: { parse: [] },
@@ -246,21 +221,10 @@ f.addEventListener("submit", async ev => {
         { name: "Rob Run name", value: v.name, inline: true },
         { name: "UID", value: v.uid, inline: true },
         { name: "Age", value: v.age, inline: true },
-        { name: "Steam hours", value: v.hours, inline: true },
         { name: "Mic", value: v.mic, inline: true },
-        { name: "Years in game", value: v.years, inline: true },
         { name: "Returning player", value: v.returning, inline: true },
-        { name: "Wipe farm", value: v.farm, inline: true },
-        { name: "Bank heist done", value: v.bank, inline: true },
-        { name: "Duo / trio", value: v.squad || "None" },
         { name: "Plays", value: v.schedule },
-        { name: "Previous experience", value: v.exp },
-        { name: "Why the next wipe", value: v.why },
-        { name: "Links", value: links },
-        { name: "Role", value: v.vrole, inline: true },
-        { name: "First 48 hours", value: v.vh48, inline: true },
-        { name: "Fight clip", value: v.vclip || "None" },
-        { name: "Base question", value: v.vplay }
+        { name: "Why him, and clans he ran with", value: v.why }
       ],
       footer: { text: "mfia-web-application" },
       timestamp: new Date().toISOString()
