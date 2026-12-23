@@ -7,8 +7,8 @@
 <meta name="description" content="Apply to The Italian Mafia [MFIA] for the next wipe. This form works any time.">
 <link rel="icon" href="img/logo.png">
 <meta property="og:title" content="Apply · The Italian Mafia [MFIA]">
-<meta property="og:description" content="Spots are limited. Leadership reads every application.">
-<meta property="og:image" content="https://privacysetting.github.io/mfia/img/wipe_update.png">
+<meta property="og:description" content="Apply for the Christmas wipe. Spots are limited. Leadership reads every one.">
+<meta property="og:image" content="https://privacysetting.github.io/mfia/img/wipe9_card.jpg">
 <meta name="theme-color" content="#e23428">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -66,9 +66,9 @@ input[type=file]{padding:9px}
     <a class="btn ghost" href="./">Back to the site</a>
   </header>
 
-  <div class="kicker">Next wipe · applications open</div>
+  <div class="kicker">Christmas wipe · applications open</div>
   <h1>Apply</h1>
-  <p class="lead"><strong>This form is for the next wipe.</strong> It opens Friday, Dec 11 or Saturday, Dec 12. The time is announced in the Discord. Everyone applies, current members too. Your spot in the wipe running now does not change. Spots are limited. Leadership reads every one. <strong>You must be in our Discord</strong> or we cannot answer you.
+  <p class="lead"><strong>This form is for the Christmas wipe.</strong> The day and time are announced in the Discord. Everyone applies, current members too. Your spot in the wipe running now does not change. Spots are limited. Leadership reads every one. <strong>You must be in our Discord</strong> or we cannot answer you.
     Not in yet? <a id="inv" href="./#join" target="_blank" rel="noopener">Join first.</a></p>
 
   <form id="f" novalidate>
@@ -96,7 +96,11 @@ input[type=file]{padding:9px}
         </label>
         <label>Duo or trio<small>Optional. Their Rob Run or Discord names.</small><input name="squad" maxlength="120" autocomplete="off"></label>
       </div>
-      <label>Hours a day next wipe, which days, timezone
+      <label>How many years do you have in game
+        <small>Your prison time in Rob Run. A number, like 35. None yet? Put 0.</small>
+        <input name="years" maxlength="6" inputmode="numeric" required autocomplete="off">
+      </label>
+      <label>Hours a day you will play, which days, timezone
         <small>We want 8+ hours a day. 5 is the floor.</small>
         <input name="schedule" maxlength="200" placeholder="8 hours a day, every day. EST" required>
       </label>
@@ -112,7 +116,7 @@ input[type=file]{padding:9px}
 
     <fieldset class="newp">
       <legend>Your case</legend>
-      <label>Why you, and any clans you ran with<textarea name="why" maxlength="800"></textarea></label>
+      <label>Why should we pick you? Any past clans?<small>What are you good at, and what will you do for the clan? Name past clans, or say none.</small><textarea name="why" maxlength="800"></textarea></label>
     </fieldset>
 
     <fieldset class="retp" hidden>
@@ -152,6 +156,7 @@ function check(v){
   if (!/^[a-z0-9._]{2,32}$/i.test(v.discord)) return "Discord username looks wrong. Use the username, no spaces.";
   if (!v.name) return "Your Rob Run name is missing.";
   if (!/^\d{3,20}$/.test(v.uid)) return "The UID must be numbers only. Copy it from the game.";
+  if (!/^\d{1,6}$/.test(v.years)) return "Give your prison years in game as a number. Put 0 if you have none.";
   if (!v.schedule) return "Say how many hours a day you play, which days, and your timezone.";
   if (!/[0-9]/.test(v.schedule)) return "Give your hours as a number, like: 8 hours a day, every day. EST";
   if (!v.cheat) return "Answer the cheater question.";
@@ -166,7 +171,7 @@ function check(v){
   if (!/^\d{1,2}$/.test(v.age)) return "Age must be a number.";
   if (+v.age < MIN_AGE) return "You must be " + MIN_AGE + " or older.";
   if (!v.mic) return "Say if you have a mic.";
-  if (!v.why) return "Say why you, in a sentence or two.";
+  if (!v.why) return "Say why we should pick you, in a sentence or two.";
   return "";
 }
 
@@ -187,6 +192,7 @@ f.addEventListener("submit", async ev => {
   v.discord = v.discord.replace(/^@/, "").toLowerCase();
   v.uid = v.uid.replace(/\s+/g, "");
   v.hours = v.hours.replace(/[,\s]|h(ours?|rs?)?$/gi, "");
+  v.years = v.years.replace(/[,\s]|y(ea)?rs?$/gi, "");
   if (v.website) return;                                    // bots fill hidden fields
   const bad = check(v);
   if (bad) return say(bad, true);
@@ -208,6 +214,7 @@ f.addEventListener("submit", async ev => {
         { name: "Discord", value: v.discord, inline: true },
         { name: "Rob Run name", value: v.name, inline: true },
         { name: "UID", value: v.uid, inline: true },
+        { name: "Years in game", value: v.years, inline: true },
         { name: "Returning player", value: "Yes", inline: true },
         { name: "Wipe farm", value: v.farm, inline: true },
         { name: "Bank heist done", value: v.bank, inline: true },
@@ -220,6 +227,7 @@ f.addEventListener("submit", async ev => {
         { name: "Discord", value: v.discord, inline: true },
         { name: "Rob Run name", value: v.name, inline: true },
         { name: "UID", value: v.uid, inline: true },
+        { name: "Years in game", value: v.years, inline: true },
         { name: "Age", value: v.age, inline: true },
         { name: "Mic", value: v.mic, inline: true },
         { name: "Returning player", value: v.returning, inline: true },

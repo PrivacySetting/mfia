@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Italian Mafia [MFIA]</title>
-<meta name="description" content="The Italian Mafia [MFIA]. A Rob Run crime family. Rules, ranks, dues, operations and everything a member needs.">
+<meta name="description" content="The Italian Mafia [MFIA], a Rob Run crime family. Recruiting now for WIPE IX, the Christmas wipe. Apply on the site or in the Discord.">
 <link rel="icon" href="img/logo.png">
 <meta property="og:title" content="The Italian Mafia [MFIA]">
-<meta property="og:description" content="A Rob Run crime family. 21 businesses and $2.73M an hour this wipe. Applications are open.">
-<meta property="og:image" content="https://privacysetting.github.io/mfia/img/wipe_update.png">
+<meta property="og:description" content="Recruiting for WIPE IX, the Christmas wipe. 18+. Everyone applies, current members too.">
+<meta property="og:image" content="https://privacysetting.github.io/mfia/img/wipe9_card.jpg">
 <meta property="og:url" content="https://privacysetting.github.io/mfia/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -315,27 +315,60 @@ section{padding-top:56px}
 .rank:hover .ico img,.rank.open .ico img{transform:scale(1.15) rotate(-4deg)}
 @media (max-width:820px){.rank{grid-template-columns:52px 1fr}.rank .ico{width:52px;height:52px}}
 </style>
+<style>
+/* ---------- WIPE IX ---------- */
+.hero::before{left:28%;background:url(img/wipe9.jpg) center 42%/cover no-repeat;filter:none;animation:none}
+.hero .smoke{opacity:.2}.hero .smoke.b{opacity:.12}
+.hero::after{background:linear-gradient(90deg,#060607 28%,rgba(6,6,7,.6) 40%,rgba(6,6,7,0) 56%),linear-gradient(0deg,#0b0b0d 0%,transparent 30%)}
+.hero .wrap{display:flex;align-items:center;min-height:min(80vh,760px)}
+.hero .wrap>div{max-width:470px}
+.hero h1{font-size:clamp(46px,6.4vw,80px);animation:none}
+.hero .kicker{color:var(--gold)}
+.facts b{color:var(--gold)}
+.stat span{display:block;margin-top:4px}
+.btn.big{font-size:20px;padding:13px 28px}
+.btn.ghost{background:rgba(11,11,13,.55)}
+.join{display:grid;grid-template-columns:1.25fr .75fr;gap:12px}
+.join .step{align-content:center}
+.ready{display:flex;flex-direction:column;align-items:flex-start}
+.ready .plain{list-style:none;margin:6px 0 18px;padding:0;width:100%}
+.ready .plain li{padding:9px 0;border-bottom:1px solid var(--line)}
+.ready .plain li:last-child{border:0}
+.ready .btn{margin-top:auto}
+.rec{display:grid;grid-template-columns:.62fr 1.38fr;gap:12px;align-items:center}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#stick{display:none}
+@media (max-width:820px){
+  .hero::before{inset:0 0 auto 0;height:64vw;background-position:62% 40%}
+  .hero::after{background:linear-gradient(180deg,rgba(6,6,7,0) 0,rgba(6,6,7,0) 34vw,#0b0b0d 64vw)}
+  .hero .wrap{padding-top:54vw}
+  .stats{margin-top:0}
+  .join,.rec{grid-template-columns:1fr}
+  #stick{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:34;text-align:center;font-size:19px;padding:13px;transform:translateY(90px);transition:transform .3s}
+  #stick.on{transform:none}
+  #top-btn{display:none}
+  footer{padding-bottom:96px}
+}
+</style>
 </head>
 <body>
 
-<div id="curtain"><img src="img/logo.png" alt=""></div>
 <div id="prog"></div><div id="spot" aria-hidden="true"></div>
 <button id="top-btn" aria-label="Back to top">↑</button>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/logo.png" alt=""><span><b>[MFIA]</b> The Italian Mafia</span></a>
     <nav class="links" id="links">
-      <a href="#record">This wipe</a>
+      <a href="#join">Get in</a>
       <a href="#footage">Footage</a>
-      <a href="#new">New</a>
-      <a href="#join">Join</a>
+      <a href="#record">Record</a>
       <a href="#rules">Rules</a>
       <a href="#dues">Dues</a>
       <a href="#ranks">Ranks</a>
       <a href="#members">Members</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn js-invite" href="#join">Discord</a>
+    <a class="btn" href="apply.html">Apply</a>
   </div>
 </header>
 
@@ -345,34 +378,53 @@ section{padding-top:56px}
   <div class="embers" id="embers" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <div class="kicker">Rob Run crime family · tag [MFIA]</div>
+      <div class="kicker">WIPE IX · The Christmas wipe</div>
       <h1>The Italian Mafia</h1>
-      <p class="lead">We take businesses, hold districts and run the server. Show up. Pay your dues. Earn your rank.</p>
+      <p class="lead">A Rob Run crime family. We take businesses, hold districts and fight as one clan. We are recruiting for the Christmas wipe.</p>
       <div class="cta">
-        <a class="btn js-invite" href="#join">Join the Discord</a>
-        <a class="btn ghost" href="#join">How to get in</a>
-        <a class="btn ghost" href="#record">See this wipe</a>
+        <a class="btn big" href="apply.html">Apply now</a>
+        <a class="btn ghost big js-invite" href="#join">Join the Discord</a>
       </div>
-      <div class="status"><i class="dot"></i> Recruiting. Applications are open.</div>
-      <ul class="facts"><li><b>Next wipe</b> Days away. Date in the Discord</li><li><b>Dues</b> $200,000 in 24h</li><li><b>You need</b> 18+, one clan only</li></ul>
+      <ul class="facts"><li><b>When</b> Day and time are posted in the Discord</li><li><b>Who applies</b> Everyone. Members too</li><li><b>You need</b> 18+, one clan only</li></ul>
     </div>
-    <img class="crest" src="img/logo.png" alt="The Italian Mafia crest">
   </div>
 </div>
 
 <div class="wrap">
   <div class="stats">
-    <div class="stat"><b>21</b><span>Businesses held this wipe</span></div>
-    <div class="stat"><b>1</b><span>District taken</span></div>
-    <div class="stat"><b>10</b><span>Fights staffed at once</span></div>
-    <div class="stat"><b>$2.73M</b><span>Business profit per hour</span></div>
+    <div class="stat"><b>36</b><span>Active members this wipe</span></div>
+    <div class="stat"><b>14</b><span>Fights called, first 5 days</span></div>
+    <div class="stat"><b>1,450</b><span>Hours in voice, first 5 days</span></div>
+    <div class="stat"><b>21</b><span>Businesses held in one wipe</span></div>
   </div>
 </div>
 
 <main class="wrap">
 
+<section id="join">
+  <div class="sec-head"><span class="num">01</span><h2>How to get in</h2><p>Three steps. The form is one page.</p></div>
+  <div class="join">
+    <div class="steps">
+      <div class="step"><div><h3>Join the Discord</h3><p>You have to be in it, or we cannot answer you. <a class="js-invite" href="#join">Join here</a>.</p></div></div>
+      <div class="step"><div><h3>Apply</h3><p><a href="apply.html">On this site</a>, or in <code>📝│apply-next-wipe</code>. Played with us before? Pick returning. It is shorter.</p></div></div>
+      <div class="step"><div><h3>Wait for the DM</h3><p>Leadership reads every one. The answer comes from the bot, so keep your DMs open.</p></div></div>
+    </div>
+    <div class="card red ready">
+      <h3>Have this ready</h3>
+      <ul class="plain">
+        <li>Your Rob Run <strong>name and UID</strong></li>
+        <li>Your <strong>prison time</strong>: how many years you have in game</li>
+        <li>A <strong>screenshot of your profile</strong> if you apply in the Discord</li>
+        <li>The <strong>hours and days</strong> you play, and your timezone</li>
+        <li>Past clans, and why we should pick you</li>
+      </ul>
+      <a class="btn big" href="apply.html">Start the form</a>
+    </div>
+  </div>
+</section>
+
 <section id="footage">
-  <div class="sec-head"><span class="num">00</span><h2>Footage</h2><p>This is what the family does with a wipe. We are recruiting for the next one.</p></div>
+  <div class="sec-head"><span class="num">00</span><h2>Footage</h2><p>What the family does with a wipe.</p></div>
   <div class="trailer"><video src="img/trailer.mp4" poster="img/trailer.jpg" controls preload="none" playsinline></video></div>
   <div class="reel">
     <figure><video src="img/loop_crew.mp4" poster="img/loop_crew.jpg" muted loop playsinline preload="none"></video><figcaption>One family</figcaption></figure>
@@ -385,11 +437,14 @@ section{padding-top:56px}
 </section>
 
 <section id="record">
-  <div class="sec-head"><span class="num">00</span><h2>This wipe, on the record</h2><p>21 businesses. 1 district. $2.73 million an hour.</p></div>
-  <a href="img/record.png" target="_blank" rel="noopener"><img class="shot" src="img/record.png" alt="The Italian Mafia this wipe: 21 businesses held, 2.73 million dollars every hour, Cascadas district taken" loading="lazy"></a>
+  <div class="sec-head"><span class="num">00</span><h2>What we have held</h2><p>Two wipes from the books. 21 businesses in one. Three districts in the other.</p></div>
+  <div class="rec">
+    <a href="img/record.jpg" target="_blank" rel="noopener"><img class="shot" src="img/record.jpg" alt="One wipe on the record: 21 businesses held, 2.73 million dollars every hour, Cascadas district taken" loading="lazy"></a>
+    <a href="img/territory.jpg" target="_blank" rel="noopener"><img class="shot" src="img/territory.jpg" alt="Map of Looty Bay with 15 businesses and three districts held in another wipe" loading="lazy"></a>
+  </div>
   <div class="scroll" style="margin-top:12px">
     <table class="tbl">
-      <tr><th>Held this wipe</th><th>Size</th><th>Profit per hour</th></tr>
+      <tr><th>The 21 business wipe</th><th>Size</th><th>Profit per hour</th></tr>
       <tr><td>Looty Bay Bank · Grand Hotel · Art Gallery</td><td>Large</td><td class="g">$300,000 each</td></tr>
       <tr><td>Gas Station · Strip Club · Jewelry Store: East · Jewelry Store: West</td><td>Medium</td><td class="g">$166,667 each</td></tr>
       <tr><td>14 small: gun shops, hotels, pharmacies, cafés, stores</td><td>Small</td><td class="g">$83,333 each</td></tr>
@@ -398,49 +453,12 @@ section{padding-top:56px}
   </div>
 </section>
 
-<section id="territory">
-  <div class="sec-head"><span class="num">08</span><h2>What we held before</h2><p>Looty Bay, the wipe before this one.</p></div>
-  <a href="img/territory.png" target="_blank" rel="noopener"><img class="shot" src="img/territory.png" alt="Map of Looty Bay with the 15 businesses the clan held the wipe before" loading="lazy"></a>
-  <div class="scroll" style="margin-top:12px">
-    <table class="tbl">
-      <tr><th>Business</th><th>Size</th><th>Profit per hour</th></tr>
-      <tr><td>Looty Bay Bank</td><td>Large</td><td class="g">$300,000</td></tr>
-      <tr><td>Grand Hotel</td><td>Large</td><td class="g">$300,000</td></tr>
-      <tr><td>Art Gallery</td><td>Large</td><td class="g">$300,000</td></tr>
-      <tr><td>Jewelry Store: West · Jewelry Store: East</td><td>Medium</td><td class="g">$166,667 each</td></tr>
-      <tr><td>Strip Club</td><td>Medium</td><td class="g">$166,667</td></tr>
-      <tr><td>Gas Station</td><td>Medium</td><td class="g">$166,667</td></tr>
-      <tr><td>Pharmacy: East · Pharmacy: West</td><td>Small</td><td class="g">$83,333 each</td></tr>
-      <tr><td>Convenience Store: East · Convenience Store: West</td><td>Small</td><td class="g">$83,333 each</td></tr>
-      <tr><td>Equipment Store: West · Electronics Store: West · Rusty Burgers Café · Seasons Hotel</td><td>Small</td><td class="g">$83,333 each</td></tr>
-      <tr><td><strong>Districts:</strong> Highlands (+30% laundering, 16% tax) · Rivertown (+20%, 12% tax) · Dustbowl (+15%, 8% tax)</td><td>District</td><td class="g">+65% laundering</td></tr>
-    </table>
-  </div>
-</section>
-
-<section id="new">
-  <div class="sec-head"><span class="num">00</span><h2>What is new this wipe</h2><p>Eight changes. Read them before you apply.</p></div>
-  <a href="img/wipe_update.png" target="_blank" rel="noopener"><img class="shot" src="img/wipe_update.png" alt="The New Order: three new ranks, automatic promotions, conflict strikes, Sell Leaders, black market, new applications, decoder bounties, dues at $200,000" loading="lazy"></a>
-</section>
-
-<section id="join">
-  <div class="sec-head"><span class="num">01</span><h2>How to get in</h2><p>Four steps. Five minutes.</p></div>
-  <div class="steps">
-    <div class="step"><div><h3>Join the Discord</h3><p>Everything runs through it: applications, dues, conflicts, sells.</p></div></div>
-    <div class="step"><div><h3>Press Apply</h3><p>In the Discord, or <a href="apply.html">here on the site</a>. Two short forms: name, <strong>UID</strong>, age, Steam hours, when you play, your experience and why you. Clips help. Current members apply too.</p></div></div>
-    <div class="step"><div><h3>Get accepted</h3><p>Accepted now means you are in for the next wipe. When it opens you get <strong>Associate</strong> and the <code>[MFIA]</code> tag, and the Don adds you in game from your UID.</p></div></div>
-    <div class="step"><div><h3>Pay your wipe dues</h3><p>Hand the Don liquid cash in game inside your first 24 hours. That makes you a <strong>Soldato</strong>. From there the bot promotes you on hours and fights.</p></div></div>
-  </div>
-
-  <div class="cta-row"><a class="btn js-invite" href="#join">Join the Discord</a><a class="btn ghost" href="apply.html">Apply now</a><span>Applications are open.</span></div>
-</section>
-
 </main>
 <div class="strip"><img src="img/gunner.jpg" alt="" loading="lazy"><b><small>No warnings</small>The code</b></div>
 <main class="wrap">
 
 <section id="rules">
-  <div class="sec-head"><span class="num">02</span><h2>The rules</h2><p>Nine of them. Rule 2 has no warnings.</p></div>
+  <div class="sec-head"><span class="num">02</span><h2>The rules</h2><p>Ten of them. Rule 2 has no warnings.</p></div>
   <div class="grid">
     <div class="rule"><div class="n">1</div><div><h3>Good faith</h3><p>We trust each other. That is the whole deal. Break it and you are gone.</p></div></div>
     <div class="rule hard"><div class="n">2</div><div><h3>Zero tolerance</h3><p><strong>Lying, stealing, raiding or insiding the family is an automatic kick the moment it is reported.</strong> No warnings. No second chance.</p></div></div>
@@ -451,8 +469,9 @@ section{padding-top:56px}
     <div class="rule"><div class="n">7</div><div><h3>One clan only</h3><p>No being in another Rob Run clan at the same time.</p></div></div>
     <div class="rule"><div class="n">8</div><div><h3>No cheating</h3><p>Cheat and the ban is permanent.</p></div></div>
     <div class="rule"><div class="n">9</div><div><h3>Be decent</h3><p>No racism, doxxing or harassment. 18+ only. Discord's Terms apply.</p></div></div>
+    <div class="rule"><div class="n">10</div><div><h3>Show up to conflicts</h3><p>Sign up and skip is a strike. Two strikes drops you a rank. Three is a kick.</p></div></div>
   </div>
-  <div id="oath"><span>Press a rule to open it: <strong id="oath-n">0 / 9</strong></span><div class="bar"><i id="oath-bar"></i></div></div>
+  <div id="oath"><span>Press a rule once you have read it: <strong id="oath-n">0 / 10</strong></span><div class="bar"><i id="oath-bar"></i></div></div>
   <div class="grid g2" style="margin-top:12px">
     <div class="card"><h3>Getting in trouble</h3><p>Rule 2 is an instant kick. Anything else goes: warning, jail, demotion, kick.</p></div>
     <div class="card"><h3>Kicked?</h3><p>Make your case in <code>⚖️│appeals</code>. One message: your in-game name and UID, why you were kicked, why you should be let back in. Leadership decides. The decision is final.</p></div>
@@ -548,11 +567,10 @@ section{padding-top:56px}
     <div class="card">
       <h3>When one is called</h3>
       <ul class="clean">
-        <li>It goes up as a Discord event, a post in <code>📢│announcements</code>, and a DM from the bot.</li>
-        <li>Press <strong>Interested</strong> on the event so leaders know who is coming.</li>
+        <li>The call goes up in <code>🗓️│operations</code> with the lines and the start time.</li>
+        <li>Press your button on the call so leaders know who is coming. Need a kit? There is a button for that too.</li>
         <li>Be in <strong>⚔️ Department of War</strong> voice 15 minutes early.</li>
-        <li>Leaders assign squads there. Made Men get first pick.</li>
-        <li>Each fight has its own room: Bank, Hotel, Strip Club, Gas Station.</li>
+        <li>Everyone in voice gets a spot.</li>
       </ul>
     </div>
     <div class="scroll">
@@ -563,7 +581,7 @@ section{padding-top:56px}
         <tr><td>Large business</td><td>12 v 12</td><td class="g">$300,000</td></tr>
         <tr><td>District</td><td>12 v 12</td><td class="g">Laundering speed + tax</td></tr>
       </table>
-      <p class="note">Sizes and profits as we saw them last wipe.</p>
+      <p class="note">Sizes and profits as we last saw them.</p>
     </div>
   </div>
   <div class="card" style="margin-top:12px"><h3>How many do we need tonight</h3>
@@ -579,13 +597,12 @@ section{padding-top:56px}
   <div class="grid g2">
     <div class="card">
       <h3>💰 Clan sell</h3>
-      <p>We take the sell warehouse, hold it, and everyone sells.</p>
+      <p>We hold the warehouse and everyone sells in line.</p>
       <ul class="clean">
-        <li>Got loot? Press <strong>Ready to sell</strong> in <code>💰│clan-sell</code>.</li>
-        <li>When <strong>8</strong> are ready the bot calls it and pings the family.</li>
-        <li>You have 10 minutes to get in voice and to the warehouse.</li>
-        <li>Highest rank sells first. Expect PvP.</li>
-        <li>Your press lasts 60 minutes.</li>
+        <li>The line opens in <code>💸│clan-sell</code> when leadership starts it, or on its schedule.</li>
+        <li>Then press <strong>Queue</strong>. When it is your turn, press <strong>Selling now</strong>, and <strong>Exit</strong> when you are done.</li>
+        <li>One man sells at a time.</li>
+        <li>Leadership sets the order. Expect PvP.</li>
       </ul>
     </div>
     <div class="card">
@@ -606,29 +623,27 @@ section{padding-top:56px}
   <div class="scroll">
     <table class="tbl">
       <tr><th>Channel</th><th>What it is for</th><th>Who</th></tr>
-      <tr><td>🚀│start-here</td><td>Every step and every button to get in. A "Where am I?" button tells you your next step.</td><td>Everyone</td></tr>
-      <tr><td>📜│rules</td><td>Read them before you apply.</td><td>Everyone</td></tr>
-      <tr><td>🎭│pick-roles</td><td>Region, mic, play style and pings (Wipe, Raid, Heist, Event).</td><td>Recruit and up</td></tr>
-      <tr><td>📝│recruitment · 🆔│drop-uid</td><td>Apply, and drop your UID so you can be added in game.</td><td>Recruit and up</td></tr>
-      <tr><td>⚖️│appeals</td><td>Kicked from the clan? One message.</td><td>Recruit and up</td></tr>
-      <tr><td>🔎│looking-for-party</td><td>Find a duo or trio. Trio voice rooms 1 to 8 hold three each.</td><td>Recruit and up</td></tr>
-      <tr><td>📢│announcements · ⏰│wipe-day</td><td>Clan news, claims, the wipe server and time.</td><td>Recruit and up</td></tr>
+      <tr><td>🚀│start-here · 📜│rules · 💬│ask-here</td><td>How to get in, the rules, and questions.</td><td>Everyone</td></tr>
+      <tr><td>📝│apply-next-wipe</td><td>The form for the Christmas wipe.</td><td>Recruit and up</td></tr>
+      <tr><td>📢│announcements · ⏰│wipe-day</td><td>Clan news. The wipe server, day and time.</td><td>Recruit and up</td></tr>
+      <tr><td>🎭│pick-roles</td><td>Region, mic, play style and pings.</td><td>Recruit and up</td></tr>
+      <tr><td>🔎│looking-for-party</td><td>Find a duo or trio.</td><td>Recruit and up</td></tr>
+      <tr><td>⚖️│appeals · 🎫│tickets</td><td>Kicked, or something to take up with leadership.</td><td>Recruit and up</td></tr>
       <tr><td>🍝│family-chat</td><td>Members chat.</td><td>Family</td></tr>
-      <tr><td>🗓️│operations</td><td>Conflicts and wars. Sign up, squads get built.</td><td>Family</td></tr>
-      <tr><td>🟢│on-shift</td><td>Optional. Clock In when you are in game, Clock Out when done. Time counts for rank.</td><td>Family</td></tr>
-      <tr><td>💰│clan-sell · 🕶️│black-market</td><td>The sell queue, and trading inside the family.</td><td>Family</td></tr>
-      <tr><td>💰│treasury · 📒│ledger</td><td>How money is split, and the live dues list.</td><td>Family</td></tr>
-      <tr><td>🏠│base-locations</td><td>Family only. Leaking is an instant kick.</td><td>Family</td></tr>
+      <tr><td>🗓️│operations</td><td>Conflicts and wars. The lines get built there.</td><td>Family</td></tr>
+      <tr><td>💸│contributions</td><td>Post what you put in.</td><td>Family</td></tr>
+      <tr><td>💸│clan-sell · 🕶️│black-market</td><td>The sell line, and trading inside the family.</td><td>Family</td></tr>
+      <tr><td>🏆│hall-of-fame</td><td>The names worth remembering.</td><td>Family</td></tr>
+      <tr><td>🏠│base-locations</td><td>Leaking is an instant kick.</td><td>Family</td></tr>
     </table>
   </div>
   <div class="grid" style="margin-top:12px">
     <div class="card"><h3>Voice rooms</h3>
       <ul class="clean">
-        <li><strong>❓ Help Desk:</strong> stuck on anything.</li>
+        <li><strong>❓ Help Room:</strong> stuck on anything.</li>
         <li><strong>🍷 Piazza Lounge:</strong> hang out.</li>
-        <li><strong>🎲 Trio 1 to 8:</strong> three seats each, for grinding.</li>
+        <li><strong>➕ Create a Trio:</strong> join it and the bot makes your room.</li>
         <li><strong>⚔️ Department of War:</strong> gather here before every conflict and sell.</li>
-        <li><strong>⚔️ Bank · Hotel · Strip Club · Gas Station:</strong> one room per fight.</li>
       </ul></div>
 
   </div>
@@ -697,9 +712,11 @@ section{padding-top:56px}
 
 <section id="faq">
   <div class="sec-head"><span class="num">11</span><h2>FAQ</h2></div>
-  <details><summary>I am already a member. Do I apply?</summary><p>Yes. Ranks reset when the next wipe opens. Everyone goes through the new form.</p></details>
-  <details><summary>Where do I find my UID?</summary><p>It is your Rob Run player ID. Put it in the Apply form or in <code>🆔│drop-uid</code>. The Don uses it to add you to the clan in game. If you cannot find it, ask in Help Room voice.</p></details>
-  <details><summary>I was accepted but I am not in the clan in game.</summary><p>The Don adds people by hand from their UID. Check that your UID is dropped and correct, then wait. Do not ping.</p></details>
+  <details><summary>I am already a member. Do I apply?</summary><p>Yes. Everyone does. Nobody is carried over. Pick returning player. It is shorter.</p></details>
+  <details><summary>Where do I find my UID?</summary><p>It is your Rob Run player ID, numbers only. Copy it from the game into the form. The Don uses it to add you to the clan. If you cannot find it, ask in Help Room voice.</p></details>
+  <details><summary>What are prison years?</summary><p>The jail time on your Rob Run character. We ask how many years you have. None yet? Put 0.</p></details>
+  <details><summary>When is the Christmas wipe?</summary><p>The day and time get posted in <code>📢│announcements</code> in the Discord.</p></details>
+  <details><summary>I was accepted but I am not in the clan in game.</summary><p>The Don adds people by hand from their UID. Check that the UID you sent is correct, then wait. Do not ping.</p></details>
   <details><summary>Can I pay dues with a clan transfer?</summary><p>No. Liquid cash, handed to the Don in game. Clan transfers do not count.</p></details>
   <details><summary>What if I miss the 24 hours?</summary><p>The bot warns you and your name goes on the Don's list. People who do not pay and do not show up get cut when space is needed.</p></details>
   <details><summary>Do I need a mic?</summary><p>Not to join. For conflicts you need to hear the calls, so be in voice.</p></details>
@@ -709,12 +726,13 @@ section{padding-top:56px}
 </section>
 
 <section id="apply-now" class="final">
-  <h2>The next wipe is days away.</h2>
+  <h2>The Christmas wipe is next.</h2>
   <p>Applications are open. Seats are not unlimited.</p>
-  <a class="btn js-invite" href="#join">Join the Discord</a>
+  <a class="btn" href="apply.html">Apply now</a>
 </section>
 
 </main>
+<a class="btn" id="stick" href="apply.html">Apply for the Christmas wipe</a>
 
 <footer>
   <div class="wrap">
@@ -748,10 +766,8 @@ for (let i = 0; i < 22; i++) { const d = document.createElement("i"); d.style.le
 </script>
 <script>
 // ---------- interaction layer ----------
-addEventListener("load", () => document.getElementById("curtain").classList.add("gone"));
-setTimeout(() => document.getElementById("curtain").classList.add("gone"), 2500);
 const prog = document.getElementById("prog"), topBtn = document.getElementById("top-btn");
-addEventListener("scroll", () => { const h = document.documentElement; prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%"; topBtn.classList.toggle("on", h.scrollTop > 700); }, { passive: true });
+addEventListener("scroll", () => { const h = document.documentElement; prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%"; topBtn.classList.toggle("on", h.scrollTop > 700); document.getElementById("stick").classList.toggle("on", h.scrollTop > 700); }, { passive: true });
 topBtn.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
 const spot = document.getElementById("spot");
 addEventListener("pointermove", e => { spot.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)"; }, { passive: true });
@@ -765,16 +781,16 @@ document.querySelectorAll(".card,.stat,.reel figure").forEach(el => {
 const hd = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); hd.unobserve(e.target); } }), { threshold: .4 });
 document.querySelectorAll(".sec-head").forEach(h => hd.observe(h));
 // stats count up
-const fmt = (v, t) => t.replace(/[\d.]+/, t.includes(".") ? v.toFixed(2) : Math.round(v));
+const fmt = (v, t) => t.replace(/[\d.,]+/, t.includes(".") ? v.toFixed(2) : Math.round(v).toLocaleString("en-US"));
 const cnt = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; cnt.unobserve(e.target); const el = e.target, t = el.textContent, end = parseFloat(t.replace(/[^\d.]/g, "")), t0 = performance.now(); const step = now => { const k = Math.min(1, (now - t0) / 1300), v = end * (1 - Math.pow(1 - k, 3)); el.textContent = fmt(v, t); if (k < 1) requestAnimationFrame(step); else el.textContent = t; }; requestAnimationFrame(step); }), { threshold: .6 });
 document.querySelectorAll(".stat b").forEach(b => cnt.observe(b));
 // ranks open on click
-const MORE = { "Don": "<b>How:</b> there is one.", "Underboss": "<b>How:</b> picked by the Don.", "Consigliere": "<b>How:</b> picked by the Don.", "Caporegime": "<b>How:</b> picked by the Don from the Capodecinas.", "Capodecina": "<b>How:</b> picked by the Don from the Goodfellas. <b>Does:</b> calls the shots for one trio.", "Goodfella": "<b>Needs:</b> 35 hours and 12 conflicts this wipe, or Made Man on your second wipe with us. Then the Don decides.", "Made Man": "<b>Needs:</b> 20 hours in voice with the family and 6 conflicts. The bot promotes you.", "Wiseguy": "<b>Needs:</b> 8 hours in voice with the family and 2 conflicts. The bot promotes you.", "Soldato": "<b>Needs:</b> wipe dues paid inside 24 hours.", "Associate": "<b>Needs:</b> an accepted application.", "Recruit": "<b>Next:</b> press Apply in the Discord." };
+const MORE = { "Don": "<b>How:</b> there is one.", "Underboss": "<b>How:</b> picked by the Don.", "Consigliere": "<b>How:</b> picked by the Don.", "Caporegime": "<b>How:</b> picked by the Don from the Capodecinas.", "Capodecina": "<b>How:</b> picked by the Don from the Goodfellas. <b>Does:</b> calls the shots for one trio.", "Goodfella": "<b>Needs:</b> 50 hours and 12 conflicts this wipe, or Made Man on your second wipe with us. Then the Don decides.", "Made Man": "<b>Needs:</b> 30 hours in voice with the family and 6 conflicts. The bot promotes you.", "Wiseguy": "<b>Needs:</b> 12 hours in voice with the family and 2 conflicts. The bot promotes you.", "Soldato": "<b>Needs:</b> wipe dues paid inside 24 hours.", "Associate": "<b>Needs:</b> an accepted application.", "Recruit": "<b>Next:</b> press Apply in the Discord." };
 document.querySelectorAll(".rank").forEach(r => { const m = document.createElement("div"); m.className = "more"; m.innerHTML = MORE[r.querySelector("b").textContent] || ""; r.appendChild(m); r.addEventListener("click", () => { const was = r.classList.contains("open"); document.querySelectorAll(".rank.open").forEach(x => x.classList.remove("open")); if (!was) r.classList.add("open"); }); });
 // rules: press to mark as read
 const rules = [...document.querySelectorAll(".rule")], oathN = document.getElementById("oath-n"), oathBar = document.getElementById("oath-bar");
 let read = []; try { read = JSON.parse(localStorage.getItem("mfia-rules") || "[]"); } catch (e) {}
-const oath = () => { const n = rules.filter(r => r.classList.contains("read")).length; oathN.textContent = n === rules.length ? "All 9. You know the code." : n + " / 9"; oathBar.style.width = (100 * n / rules.length) + "%"; document.getElementById("oath").classList.toggle("done", n === rules.length); };
+const oath = () => { const n = rules.filter(r => r.classList.contains("read")).length; oathN.textContent = n === rules.length ? "All 10. You know the code." : n + " / 10"; oathBar.style.width = (100 * n / rules.length) + "%"; document.getElementById("oath").classList.toggle("done", n === rules.length); };
 rules.forEach((r, i) => { r.classList.toggle("read", !!read[i]); r.addEventListener("click", () => { r.classList.toggle("read"); try { localStorage.setItem("mfia-rules", JSON.stringify(rules.map(x => x.classList.contains("read")))); } catch (e) {} oath(); }); });
 oath();
 // conflict head count
@@ -794,7 +810,7 @@ document.querySelectorAll(".card ul.clean").forEach(ul => {
   b.onclick = e => { e.stopPropagation(); const c = ul.closest(".card"), on = c.classList.toggle("all"); b.textContent = on ? "Show less" : "+ " + (items.length - keep) + " more"; };
   ul.after(b);
 });
-[["#discord .scroll", "Show the channel list"], ["#territory .scroll", "Show the full list"]].forEach(([sel, label]) => {
+[["#discord .scroll", "Show the channel list"], ["#record .scroll", "Show the list"]].forEach(([sel, label]) => {
   const el = document.querySelector(sel); if (!el) return;
   const d = document.createElement("details"); d.className = "fold"; const sm = document.createElement("summary"); sm.textContent = label;
   el.before(d); d.append(sm, el); el.style.marginTop = "0";
