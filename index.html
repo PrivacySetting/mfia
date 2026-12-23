@@ -350,6 +350,52 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   footer{padding-bottom:96px}
 }
 </style>
+<style>
+/* ---------- gallery ---------- */
+.gal-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.gf{background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--dim);font:500 16px var(--head);text-transform:uppercase;letter-spacing:.05em;padding:8px 16px;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.gf:hover{color:var(--text);border-color:var(--gold)}
+.gf[aria-pressed=true]{color:#fff;background:var(--red);border-color:var(--red)}
+.gf[hidden],.gal-foot[hidden]{display:none}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:10px}
+.gt{position:relative;display:block;width:100%;height:100%;min-width:0;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel2);color:#fff;cursor:zoom-in;text-align:left}
+.gt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) brightness(.9);transition:transform .5s,filter .5s}
+.gt .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 10px;font:500 17px/1.2 var(--head);text-transform:uppercase;letter-spacing:.05em;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+.gt .cap::before{content:"";display:block;width:22px;height:3px;margin-bottom:7px;background:var(--red);transition:width .3s,background .3s}
+.gt::after{content:"";position:absolute;inset:0;border:2px solid transparent;border-radius:7px;transition:border-color .3s;pointer-events:none}
+.gt:hover img,.gt:focus-visible img{transform:scale(1.05);filter:none}
+.gt:hover::after{border-color:var(--red)}
+.gt:hover .cap::before,.gt:focus-visible .cap::before{width:52px;background:var(--gold)}
+.gt .play{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(226,52,40,.92);box-shadow:0 0 26px rgba(226,52,40,.6);transition:transform .25s}
+.gt .play::after{content:"";position:absolute;left:25px;top:20px;border:solid transparent;border-width:11px 0 11px 18px;border-left-color:#fff}
+.gt:hover .play{transform:scale(1.1)}
+.gal-foot{display:flex;justify-content:center;margin-top:16px}
+.gal-foot .btn{cursor:pointer}
+#lb{touch-action:pinch-zoom;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(6,6,7,.96);color:var(--text);overflow:hidden}
+#lb::backdrop{background:#060607}
+#lb figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 84px 24px}
+#lb .stage{flex:0 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;max-width:100%}
+#lb .stage img,#lb .stage video{display:block;max-width:100%;max-height:calc(100vh - 150px);border:1px solid var(--line);border-radius:8px;background:#000;box-shadow:0 0 60px rgba(226,52,40,.2)}
+#lb .stage video{width:min(1280px,100%)}
+#lb figcaption{display:flex;align-items:baseline;gap:14px;font-family:var(--head);text-transform:uppercase;letter-spacing:.05em}
+#lb figcaption b{font-size:22px;font-weight:500}
+#lb figcaption span{color:var(--gold);font-size:15px}
+.lb-b{position:absolute;z-index:2;width:48px;height:48px;border:1px solid var(--line);border-radius:8px;background:rgba(20,20,23,.92);color:#fff;font:500 24px/1 var(--head);cursor:pointer;transition:background .2s,border-color .2s}
+.lb-b:hover{background:var(--red);border-color:var(--red)}
+.lb-x{right:16px;top:12px}
+.lb-p{left:18px;top:50%;margin-top:-24px}
+.lb-n{right:18px;top:50%;margin-top:-24px}
+html.lb-open{overflow:hidden}
+@media (max-width:820px){
+  .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(120px,34vw,220px);gap:8px}
+  .gt .cap{font-size:15px;padding:28px 10px 8px}
+  #lb figure{padding:64px 10px 84px}
+  #lb .stage img,#lb .stage video{max-height:calc(100vh - 210px)}
+  .lb-p,.lb-n{top:auto;bottom:18px;margin:0}
+  .lb-p{left:calc(50% - 56px)}
+  .lb-n{right:calc(50% - 56px)}
+}
+</style>
 </head>
 <body>
 
@@ -361,6 +407,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     <nav class="links" id="links">
       <a href="#join">Get in</a>
       <a href="#footage">Footage</a>
+      <a href="#gallery">Gallery</a>
       <a href="#record">Record</a>
       <a href="#rules">Rules</a>
       <a href="#dues">Dues</a>
@@ -436,6 +483,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   </div>
 </section>
 
+<section id="gallery">
+  <div class="sec-head"><span class="num">00</span><h2>From the streets</h2><p>Taken in game, by the people who were there.</p></div>
+  <div class="gal-bar" id="gal-bar" role="group" aria-label="Filter the gallery">
+    <button type="button" class="gf" data-f="all" aria-pressed="true">All</button>
+    <button type="button" class="gf" data-f="vid" aria-pressed="false" hidden>Clips</button>
+    <button type="button" class="gf" data-f="img" aria-pressed="false">Screenshots</button>
+  </div>
+  <div class="gal" id="gal"></div>
+  <div class="gal-foot" id="gal-foot" hidden><button type="button" class="btn ghost" id="gal-more">Show more</button></div>
+</section>
+
 <section id="record">
   <div class="sec-head"><span class="num">00</span><h2>What we have held</h2><p>Two wipes from the books. 21 businesses in one. Three districts in the other.</p></div>
   <div class="rec">
@@ -464,7 +522,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     <div class="rule hard"><div class="n">2</div><div><h3>Zero tolerance</h3><p><strong>Lying, stealing, raiding or insiding the family is an automatic kick the moment it is reported.</strong> No warnings. No second chance.</p></div></div>
     <div class="rule"><div class="n">3</div><div><h3>Omertà</h3><p>Bases, plans and money stay in the family. Leaking is a kick.</p></div></div>
     <div class="rule"><div class="n">4</div><div><h3>Listen to leadership</h3><p>Follow your Capo, the Underboss and the Don.</p></div></div>
-    <div class="rule"><div class="n">5</div><div><h3>Pay your wipe dues</h3><p>Liquid cash, handed to the Don in game, in your first 24 hours. Clan transfers do not count.</p></div></div>
+    <div class="rule"><div class="n">5</div><div><h3>Funnel first</h3><p>In your first 8 hours, everything you can make goes to the clan. Then launder.</p></div></div>
     <div class="rule"><div class="n">6</div><div><h3>Rank goes first</h3><p>At the sell house and the fence, the highest rank sells first.</p></div></div>
     <div class="rule"><div class="n">7</div><div><h3>One clan only</h3><p>No being in another Rob Run clan at the same time.</p></div></div>
     <div class="rule"><div class="n">8</div><div><h3>No cheating</h3><p>Cheat and the ban is permanent.</p></div></div>
@@ -483,21 +541,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 <main class="wrap">
 
 <section id="dues">
-  <div class="sec-head"><span class="num">04</span><h2>Wipe dues</h2><p>Everyone pays in. It buys claims, districts and war gear.</p></div>
+  <div class="sec-head"><span class="num">04</span><h2>Wipe dues</h2><p>Everyone funnels. It buys the clan its first settlement, early.</p></div>
   <div class="grid g2">
     <div class="card red">
       <span class="tag red">Every wipe</span>
-      <p style="font-family:var(--head);font-size:56px;color:#fff;line-height:1;margin:.25em 0 .1em">$200,000</p>
-      <p>Liquid cash. Handed to the Don in game. Inside your first <strong>24 hours</strong>.</p>
+      <p style="font-family:var(--head);font-size:56px;color:#fff;line-height:1;margin:.25em 0 .1em">First 8 hours</p>
+      <p>Funnel as much as you can to the clan. Then <strong>launder</strong>. No set amount. The earlier it lands, the better the plot.</p>
     </div>
     <div class="card">
       <ul class="clean">
-        <li><strong>Liquid cash only.</strong> Hand it to the Don in person, in game.</li>
-        <li><strong>Clan transfers do not count.</strong></li>
-        <li>The Don confirms each payment. The live list is in <code>📒│ledger</code>.</li>
-        <li>Past 24 hours the bot warns you and the Don sees your name.</li>
-        <li>Paying is what moves you from Associate to <strong>Soldato</strong>.</li>
-        <li>A second round can be called later in the wipe. It is announced first.</li>
+        <li><strong>Funnel early.</strong> The first 8 hours decide what the clan can claim.</li>
+        <li><strong>Settlement before upgrades.</strong> Hold off on a T2 or a truck until the first settlement is up. Put it in the funnel.</li>
+        <li><strong>Hard time selling?</strong> Purple and better sellables count too. The clan sells them.</li>
+        <li><strong>Then launder.</strong> Once the 8 hours are up, clean your money.</li>
+        <li>Post a picture of what you put in, in <code>💸│contributions</code>, so it gets counted.</li>
+        <li>Putting in is what moves you from Associate to <strong>Soldato</strong>.</li>
       </ul>
     </div>
   </div>
@@ -518,7 +576,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     <div class="rank" style="--c:#ec8c3c"><div class="ico"><img src="img/rank_goodfella.png" alt="" loading="lazy"></div><b>Goodfella</b><span>Trusted over time. The Don signs off on every one.</span></div>
     <div class="rank" style="--c:#c9c9c9"><div class="ico"><img src="img/rank_made_man.png" alt="" loading="lazy"></div><b>Made Man</b><span>Proven this wipe. First pick for conflict squads.</span></div>
     <div class="rank" style="--c:#40beb2"><div class="ico"><img src="img/rank_wiseguy.png" alt="" loading="lazy"></div><b>Wiseguy</b><span>Shows up. Hours in and fights attended.</span></div>
-    <div class="rank" style="--c:#57c784"><div class="ico"><img src="img/rank_soldato.png" alt="" loading="lazy"></div><b>Soldato</b><span>Paid in. Dues handed over inside 24 hours.</span></div>
+    <div class="rank" style="--c:#57c784"><div class="ico"><img src="img/rank_soldato.png" alt="" loading="lazy"></div><b>Soldato</b><span>Put in during the first 8 hours.</span></div>
     <div class="rank" style="--c:#8a8a93"><div class="ico"><img src="img/rank_associate.png" alt="" loading="lazy"></div><b>Associate</b><span>Accepted. Not proven yet.</span></div>
     <div class="rank"><div class="ico"><img src="img/rank_recruit.png" alt="" loading="lazy"></div><b>Recruit</b><span>Everyone starts here.</span></div>
   </div>
@@ -548,7 +606,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   <div class="sec-head"><span class="num">05</span><h2>Wipe day</h2><p>Same server. Money fast. Then territory.</p></div>
   <div class="grid g3">
     <div class="card"><span class="tag">Before</span><h3 style="margin-top:8px">Get the ping</h3><p>The server and time are posted in <code>📢│announcements</code>. Grab <strong>Wipe Ping</strong> in pick-roles so you do not miss it.</p></div>
-    <div class="card"><span class="tag red">Hour 1</span><h3 style="margin-top:8px">Money first</h3><p>Everyone joins the same server. Make money fast and pay your dues so the clan can claim.</p></div>
+    <div class="card"><span class="tag red">Hour 1</span><h3 style="margin-top:8px">Money first</h3><p>Everyone joins the same server. Make money fast and funnel it for the first 8 hours so the clan can claim. Then launder.</p></div>
     <div class="card"><span class="tag">Rest of the wipe</span><h3 style="margin-top:8px">Take and hold</h3><p>Take businesses, hold districts, fight rival clans. Show up when a conflict is called.</p></div>
   </div>
 </section>
@@ -718,10 +776,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   <details><summary>What are prison years?</summary><p>The jail time on your Rob Run character. We ask how many years you have. None yet? Put 0.</p></details>
   <details><summary>When is the Christmas wipe?</summary><p>The day and time get posted in <code>📢│announcements</code> in the Discord.</p></details>
   <details><summary>I was accepted but I am not in the clan in game.</summary><p>The Don adds people by hand from their UID. Check that the UID you sent is correct, then wait. Do not ping.</p></details>
-  <details><summary>Can I pay dues with a clan transfer?</summary><p>No. Liquid cash, handed to the Don in game. Clan transfers do not count.</p></details>
-  <details><summary>What if I miss the 24 hours?</summary><p>The bot warns you and your name goes on the Don's list. People who do not pay and do not show up get cut when space is needed.</p></details>
+  <details><summary>How much are the dues?</summary><p>No set amount. Funnel as much as you can in the first 8 hours, then launder.</p></details>
+  <details><summary>Can I put in items instead of cash?</summary><p>Yes. Purple and better sellables. The clan sells them.</p></details>
   <details><summary>Do I need a mic?</summary><p>Not to join. For conflicts you need to hear the calls, so be in voice.</p></details>
-  <details><summary>How do I get promoted?</summary><p>Pay dues, be in voice, show up to conflicts. The bot tracks it. Leaders promote from the numbers.</p></details>
+  <details><summary>How do I get promoted?</summary><p>Funnel early, be in voice, show up to conflicts. The bot tracks it. Leaders promote from the numbers.</p></details>
   <details><summary>I got scammed in the black market.</summary><p>Report it to a leader with proof. Scamming or lying is an automatic kick.</p></details>
   <details><summary>I was kicked. Now what?</summary><p>One message in <code>⚖️│appeals</code>. Leadership decides. The decision is final.</p></details>
 </section>
@@ -734,6 +792,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 
 </main>
 <a class="btn" id="stick" href="apply.html">Apply for the Christmas wipe</a>
+
+<dialog id="lb" aria-label="Gallery viewer">
+  <button type="button" class="lb-b lb-x" aria-label="Close">×</button>
+  <figure><div class="stage"></div><figcaption aria-live="polite"><b></b><span></span></figcaption></figure>
+  <button type="button" class="lb-b lb-p" aria-label="Previous">‹</button>
+  <button type="button" class="lb-b lb-n" aria-label="Next">›</button>
+</dialog>
 
 <footer>
   <div class="wrap">
@@ -786,7 +851,7 @@ const fmt = (v, t) => t.replace(/[\d.,]+/, t.includes(".") ? v.toFixed(2) : Math
 const cnt = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; cnt.unobserve(e.target); const el = e.target, t = el.textContent, end = parseFloat(t.replace(/[^\d.]/g, "")), t0 = performance.now(); const step = now => { const k = Math.min(1, (now - t0) / 1300), v = end * (1 - Math.pow(1 - k, 3)); el.textContent = fmt(v, t); if (k < 1) requestAnimationFrame(step); else el.textContent = t; }; requestAnimationFrame(step); }), { threshold: .6 });
 document.querySelectorAll(".stat b").forEach(b => cnt.observe(b));
 // ranks open on click
-const MORE = { "Don": "<b>How:</b> there is one.", "Underboss": "<b>How:</b> picked by the Don.", "Consigliere": "<b>How:</b> picked by the Don.", "Caporegime": "<b>How:</b> picked by the Don from the Capodecinas.", "Capodecina": "<b>How:</b> picked by the Don from the Goodfellas. <b>Does:</b> calls the shots for one trio.", "Goodfella": "<b>Needs:</b> 50 hours and 12 conflicts this wipe, or Made Man on your second wipe with us. Then the Don decides.", "Made Man": "<b>Needs:</b> 30 hours in voice with the family and 6 conflicts. The bot promotes you.", "Wiseguy": "<b>Needs:</b> 12 hours in voice with the family and 2 conflicts. The bot promotes you.", "Soldato": "<b>Needs:</b> wipe dues paid inside 24 hours.", "Associate": "<b>Needs:</b> an accepted application.", "Recruit": "<b>Next:</b> press Apply in the Discord." };
+const MORE = { "Don": "<b>How:</b> there is one.", "Underboss": "<b>How:</b> picked by the Don.", "Consigliere": "<b>How:</b> picked by the Don.", "Caporegime": "<b>How:</b> picked by the Don from the Capodecinas.", "Capodecina": "<b>How:</b> picked by the Don from the Goodfellas. <b>Does:</b> calls the shots for one trio.", "Goodfella": "<b>Needs:</b> 50 hours and 12 conflicts this wipe, or Made Man on your second wipe with us. Then the Don decides.", "Made Man": "<b>Needs:</b> 30 hours in voice with the family and 6 conflicts. The bot promotes you.", "Wiseguy": "<b>Needs:</b> 12 hours in voice with the family and 2 conflicts. The bot promotes you.", "Soldato": "<b>Needs:</b> money in the funnel in the first 8 hours.", "Associate": "<b>Needs:</b> an accepted application.", "Recruit": "<b>Next:</b> press Apply in the Discord." };
 document.querySelectorAll(".rank").forEach(r => { const m = document.createElement("div"); m.className = "more"; m.innerHTML = MORE[r.querySelector("b").textContent] || ""; r.appendChild(m); r.addEventListener("click", () => { const was = r.classList.contains("open"); document.querySelectorAll(".rank.open").forEach(x => x.classList.remove("open")); if (!was) r.classList.add("open"); }); });
 // rules: press to mark as read
 const rules = [...document.querySelectorAll(".rule")], oathN = document.getElementById("oath-n"), oathBar = document.getElementById("oath-bar");
@@ -816,6 +881,135 @@ document.querySelectorAll(".card ul.clean").forEach(ul => {
   const d = document.createElement("details"); d.className = "fold"; const sm = document.createElement("summary"); sm.textContent = label;
   el.before(d); d.append(sm, el); el.style.marginTop = "0";
 });
+</script>
+<script>
+// ---------- gallery ----------
+// One line per picture or clip. A clip: { type: "vid", src: "img/gallery/clip-01.mp4", thumb: "img/gallery/clip-01.jpg", cap: "Two to four words" }
+// Optional: size "big" (2x2), "wide" (2x1) or "tall" (1x2), and pos = which part of the picture the tile keeps ("left% top%").
+const GALLERY = [
+  { type: "img", src: "img/gallery/01-street-closed.webp", thumb: "img/gallery/01-street-closed_t.webp", cap: "Street closed", size: "big" },
+  { type: "img", src: "img/gallery/02-stacked-high.webp", thumb: "img/gallery/02-stacked-high_t.webp", cap: "Stacked high", size: "tall" },
+  { type: "img", src: "img/gallery/04-house-money.webp", thumb: "img/gallery/04-house-money_t.webp", cap: "House money", pos: "20% 50%" },
+  { type: "img", src: "img/gallery/05-front-line.webp", thumb: "img/gallery/05-front-line_t.webp", cap: "The front line", size: "wide", pos: "50% 20%" },
+  { type: "img", src: "img/gallery/07-valet-parking.webp", thumb: "img/gallery/07-valet-parking_t.webp", cap: "Valet parking", pos: "70% 60%" },
+  { type: "img", src: "img/gallery/08-doing-time.webp", thumb: "img/gallery/08-doing-time_t.webp", cap: "Doing time", pos: "60% 50%" },
+  { type: "img", src: "img/gallery/09-wrong-uniform.webp", thumb: "img/gallery/09-wrong-uniform_t.webp", cap: "Wrong uniform" },
+  { type: "img", src: "img/gallery/10-seasons-greetings.webp", thumb: "img/gallery/10-seasons-greetings_t.webp", cap: "Season's greetings" },
+  { type: "img", src: "img/gallery/11-purple-reign.webp", thumb: "img/gallery/11-purple-reign_t.webp", cap: "Purple reign", size: "wide" },
+  { type: "img", src: "img/gallery/12-fresh-delivery.webp", thumb: "img/gallery/12-fresh-delivery_t.webp", cap: "Fresh delivery", size: "wide", pos: "50% 15%" },
+  { type: "img", src: "img/gallery/13-parked-inside.webp", thumb: "img/gallery/13-parked-inside_t.webp", cap: "Parked inside", size: "wide" },
+  { type: "img", src: "img/gallery/14-counting-night.webp", thumb: "img/gallery/14-counting-night_t.webp", cap: "Counting night", size: "big" },
+  { type: "img", src: "img/gallery/15-borrowed-cruiser.webp", thumb: "img/gallery/15-borrowed-cruiser_t.webp", cap: "Borrowed cruiser", pos: "50% 80%" },
+  { type: "img", src: "img/gallery/16-against-all-odds.webp", thumb: "img/gallery/16-against-all-odds_t.webp", cap: "Against all odds", pos: "10% 50%" },
+  { type: "img", src: "img/gallery/17-ready-to-move.webp", thumb: "img/gallery/17-ready-to-move_t.webp", cap: "Ready to move", size: "wide", pos: "50% 25%" },
+  { type: "img", src: "img/gallery/18-night-shift.webp", thumb: "img/gallery/18-night-shift_t.webp", cap: "Night shift", size: "wide", pos: "50% 25%" },
+  { type: "img", src: "img/gallery/19-off-duty.webp", thumb: "img/gallery/19-off-duty_t.webp", cap: "Off duty" },
+  { type: "img", src: "img/gallery/21-place-your-bets.webp", thumb: "img/gallery/21-place-your-bets_t.webp", cap: "Place your bets", size: "wide", pos: "50% 25%" },
+  { type: "img", src: "img/gallery/22-long-way-home.webp", thumb: "img/gallery/22-long-way-home_t.webp", cap: "Long way home", size: "wide" },
+  { type: "img", src: "img/gallery/23-dust-off.webp", thumb: "img/gallery/23-dust-off_t.webp", cap: "Dust off", size: "wide", pos: "50% 40%" },
+];
+// Where each tile goes: first free spot that fits, then tiles stretch over any gap that is left.
+const galPlace = (items, cols) => {
+  const SPAN = { big: [2, 2], wide: [2, 1], tall: [1, 2] }, used = {}, key = (r, c) => r + ":" + c, out = [];
+  const free = (r, c, w, h) => { if (c < 0 || c + w > cols) return false; for (let y = r; y < r + h; y++) for (let x = c; x < c + w; x++) if (used[key(y, x)]) return false; return true; };
+  const take = (r, c, w, h) => { for (let y = r; y < r + h; y++) for (let x = c; x < c + w; x++) used[key(y, x)] = true; };
+  items.forEach(g => {
+    const wh = SPAN[g.size] || [1, 1];
+    for (let i = 0; ; i++) { const r = Math.floor(i / cols), c = i % cols; if (free(r, c, wh[0], wh[1])) { take(r, c, wh[0], wh[1]); out.push({ r: r, c: c, w: wh[0], h: wh[1] }); return; } }
+  });
+  const rows = out.reduce((m, t) => Math.max(m, t.r + t.h), 0);
+  let moved = true;
+  while (moved) {
+    moved = false;
+    out.forEach(t => {
+      if (free(t.r, t.c + t.w, 1, t.h)) { take(t.r, t.c + t.w, 1, t.h); t.w++; moved = true; }
+      else if (free(t.r, t.c - 1, 1, t.h)) { take(t.r, t.c - 1, 1, t.h); t.c--; t.w++; moved = true; }
+      else if (t.r + t.h < rows && free(t.r + t.h, t.c, t.w, 1)) { take(t.r + t.h, t.c, t.w, 1); t.h++; moved = true; }
+    });
+  }
+  return out;
+};
+(() => {
+  const STEP = 12, gal = document.getElementById("gal"), bar = document.getElementById("gal-bar"), foot = document.getElementById("gal-foot"), more = document.getElementById("gal-more");
+  const lb = document.getElementById("lb"), stage = lb.querySelector(".stage"), capB = lb.querySelector("figcaption b"), capN = lb.querySelector("figcaption span");
+  const narrow = matchMedia("(max-width:820px)"), calm = matchMedia("(prefers-reduced-motion:reduce)");
+  let list = GALLERY, shown = STEP, at = 0, opener = null;
+
+  const layout = () => {
+    const tiles = [...gal.children];
+    galPlace(list.slice(0, tiles.length), narrow.matches ? 2 : 4).forEach((t, i) => { tiles[i].style.gridArea = (t.r + 1) + " / " + (t.c + 1) + " / span " + t.h + " / span " + t.w; });
+  };
+  const tile = (g, i) => {
+    const b = document.createElement("button"), im = document.createElement("img"), cap = document.createElement("span");
+    b.type = "button"; b.className = "gt rv"; b.style.transitionDelay = (i % 4) * 70 + "ms";
+    b.setAttribute("aria-label", (g.type === "vid" ? "Play clip: " : "Open screenshot: ") + g.cap);
+    im.loading = "lazy"; im.decoding = "async"; im.alt = ""; im.src = g.thumb; if (g.pos) im.style.objectPosition = g.pos;
+    cap.className = "cap"; cap.textContent = g.cap;
+    b.append(im);
+    if (g.type === "vid") { const p = document.createElement("span"); p.className = "play"; b.append(p); }
+    b.append(cap);
+    b.addEventListener("click", () => open(i, b));
+    rv.observe(b);
+    return b;
+  };
+  const draw = () => {
+    const n = Math.min(shown, list.length);
+    for (let i = gal.children.length; i < n; i++) gal.append(tile(list[i], i));
+    layout();
+    foot.hidden = n >= list.length;
+  };
+
+  // filters
+  bar.querySelector('[data-f="vid"]').hidden = !GALLERY.some(g => g.type === "vid");
+  bar.addEventListener("click", e => {
+    const b = e.target.closest(".gf"); if (!b) return;
+    bar.querySelectorAll(".gf").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    list = b.dataset.f === "all" ? GALLERY : GALLERY.filter(g => g.type === b.dataset.f);
+    shown = STEP; gal.textContent = ""; draw();
+  });
+  more.addEventListener("click", () => { const first = gal.children.length; shown += STEP; draw(); gal.children[first].focus({ preventScroll: true }); });
+  narrow.addEventListener("change", layout);
+
+  // viewer
+  const clear = () => { const v = stage.querySelector("video"); if (v) { v.pause(); v.removeAttribute("src"); v.load(); } stage.textContent = ""; };
+  const show = i => {
+    at = (i + list.length) % list.length; clear();
+    const g = list[at];
+    if (g.type === "vid") {
+      const v = document.createElement("video");
+      v.controls = true; v.playsInline = true; v.preload = "metadata"; v.poster = g.thumb; v.src = g.src; v.setAttribute("aria-label", g.cap);
+      stage.append(v);
+      if (!calm.matches) v.play().catch(() => {});
+    } else {
+      const im = document.createElement("img"); im.alt = g.cap; im.src = g.src; stage.append(im);
+    }
+    capB.textContent = g.cap; capN.textContent = (at + 1) + " / " + list.length;
+    [at + 1, at - 1].forEach(k => { const n = list[(k + list.length) % list.length]; if (n.type === "img") new Image().src = n.src; });
+  };
+  const open = (i, from) => { opener = from; document.documentElement.classList.add("lb-open"); lb.showModal(); show(i); };
+  lb.addEventListener("close", () => { clear(); document.documentElement.classList.remove("lb-open"); if (opener) opener.focus({ preventScroll: true }); opener = null; });
+  lb.querySelector(".lb-x").addEventListener("click", () => lb.close());
+  lb.querySelector(".lb-p").addEventListener("click", () => show(at - 1));
+  lb.querySelector(".lb-n").addEventListener("click", () => show(at + 1));
+  lb.addEventListener("click", e => { if (e.target === lb || e.target === stage || e.target.tagName === "FIGURE") lb.close(); });
+  lb.addEventListener("keydown", e => {
+    if (e.target.tagName === "VIDEO" || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return; // on a focused clip the arrows seek
+    e.preventDefault(); show(at + (e.key === "ArrowRight" ? 1 : -1));
+  });
+  let sx = null, sy = 0;
+  lb.addEventListener("touchstart", e => {
+    const t = e.touches[0], v = e.target.tagName === "VIDEO" ? e.target.getBoundingClientRect() : null;
+    const zoomed = window.visualViewport && visualViewport.scale > 1.05;
+    sx = e.touches.length > 1 || zoomed || (v && t.clientY > v.bottom - 70) ? null : t.clientX; sy = t.clientY; // the bottom of a clip is its seek bar
+  }, { passive: true });
+  lb.addEventListener("touchend", e => {
+    if (sx === null) return;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(at + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  draw();
+})();
 </script>
 <script>
 // ---------- review pass: tabs, section numbers ----------
